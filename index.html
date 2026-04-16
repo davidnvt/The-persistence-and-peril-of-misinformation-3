@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>The persistence and peril of misinformation | IELTS Academic Reading</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-body: #f0f4fa; --text-primary: #1a2c3e; --b1-color: #e6b422; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.05); --radius-xl: 28px; --radius-lg: 20px; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(145deg, #eef2f9 0%, #e2eaf5 100%); height: 100vh; overflow: hidden; font-size: 0.85rem; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 58%; background: rgba(255, 255, 255, 0.96); overflow-y: auto; padding: 1.6rem 2rem; border-radius: 0 var(--radius-xl) var(--radius-xl) 0; box-shadow: 10px 0 30px -10px rgba(0, 0, 0, 0.08); border-right: 1px solid rgba(0, 0, 0, 0.05); }
+        .quiz-section { width: 42%; background: #f9fbfd; overflow-y: auto; padding: 1.6rem 1.5rem; border-left: 1px solid rgba(0, 0, 0, 0.05); }
+        .reading-section::-webkit-scrollbar, .quiz-section::-webkit-scrollbar { width: 6px; }
+        .reading-section::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        .reading-section::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.4rem; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.75rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 1rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0.5rem 0 1rem; }
+        .legend { display: flex; justify-content: center; gap: 1rem; margin: 0 0 1.4rem 0; position: sticky; top: 0; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 0.5rem 0.8rem; border-radius: 60px; z-index: 20; }
+        .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.7rem; padding: 3px 10px; border-radius: 40px; background: white; }
+        .dot span { width: 10px; height: 10px; border-radius: 20px; display: inline-block; }
+        .v { cursor: pointer; position: relative; display: inline-block; font-weight: 600; border-radius: 10px; padding: 0 2px; transition: background 0.1s; font-size: inherit; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 20px; padding: 12px 16px; width: 300px; max-width: 85vw; font-size: 0.75rem; line-height: 1.45; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 5px; font-size: 0.85rem; }
+        .dynamic-tooltip i { font-size: 0.65rem; color: #bfd7e5; display: inline-block; margin-bottom: 6px; }
+        .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 5px; color: #b9e6c9; font-size: 0.7rem; }
+        p { font-family: 'Merriweather', serif; font-size: 0.9rem; line-height: 1.65; color: #1f2f3c; margin-bottom: 1.2rem; text-align: justify; }
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 2rem 0 1rem; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); font-size: 0.75rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48 0%, #2c5a6e 100%); color: white; padding: 12px 10px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .vocab-table td { padding: 10px 10px; border-bottom: 1px solid #eef2f8; transition: background 0.2s ease; }
+        .vocab-table tr:hover td { background: #f8fbfe; }
+        .word-cell { font-weight: 700; }
+        .level-badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.65rem; font-weight: 600; margin-left: 6px; }
+        
+        /* Quiz styles (IELTS style from q.html) */
+        .quiz-card { background: white; border-radius: 22px; margin-bottom: 22px; padding: 1rem 1.2rem; border: 1px solid #eef2f8; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02); transition: all 0.2s ease; }
+        .card-title { font-weight: 700; font-size: 1rem; color: #0f3b5c; margin-bottom: 0.5rem; padding-bottom: 6px; border-bottom: 2px solid #2c9c6e; display: inline-block; }
+        .instruction-text { font-size: 0.7rem; color: #4b5563; margin-bottom: 1rem; background: #f1f5f9; padding: 8px 12px; border-radius: 12px; }
+        .mcq-item, .yn-item { margin-bottom: 1.2rem; }
+        .question-text { font-weight: 600; font-size: 0.82rem; margin-bottom: 8px; color: #0c4e6e; }
+        .options { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+        .option-radio { display: flex; align-items: center; gap: 10px; font-size: 0.78rem; cursor: pointer; }
+        .option-radio input { width: 16px; height: 16px; accent-color: #2c9c6e; cursor: pointer; }
+        .yn-radio-group { display: flex; gap: 24px; margin-top: 8px; flex-wrap: wrap; }
+        .yn-radio-group label { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 500; cursor: pointer; }
+        .yn-radio-group input { width: 16px; height: 16px; accent-color: #2c9c6e; cursor: pointer; }
+        .summary-phrases { background: #f1f5f9; border-radius: 16px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.7rem; display: flex; flex-wrap: wrap; gap: 8px; }
+        .phrase-badge { background: white; border-radius: 30px; padding: 4px 12px; font-family: monospace; font-size: 0.7rem; border: 1px solid #cbd5e1; }
+        .summary-text { background: #fefaf5; padding: 14px 16px; border-radius: 20px; font-size: 0.78rem; line-height: 1.7; margin: 12px 0; border: 1px solid #f0e2cf; }
+        .inline-select { display: inline-block; margin: 0 4px; min-width: 140px; vertical-align: middle; }
+        .inline-select select { padding: 5px 10px; font-size: 0.7rem; width: auto; min-width: 130px; border-radius: 60px; border: 1.5px solid #e2e8f0; background: white; font-family: 'Inter', sans-serif; cursor: pointer; }
+        .qnum-badge { display: inline-block; font-weight: 700; font-size: 0.7rem; background: #2c9c6e20; color: #1f5e3a; border-radius: 20px; padding: 2px 8px; margin-right: 6px; vertical-align: middle; }
+        .btn-submit { background: #2c7da0; color: white; border: none; padding: 12px 20px; border-radius: 60px; font-weight: 600; font-size: 0.85rem; cursor: pointer; width: 100%; margin-top: 20px; transition: 0.2s; }
+        .btn-submit:hover { background: #1f5e7e; transform: translateY(-1px); }
+        .reset-quiz { background: rgba(0,0,0,0.1); border: none; color: #1a2c3e; border-radius: 40px; padding: 5px 14px; cursor: pointer; font-size: 0.7rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(0,0,0,0.2); transform: scale(0.96); }
+        .score-area { background: linear-gradient(105deg, #1f3e48 0%, #17323b 100%); border-radius: 40px; padding: 8px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.8rem; }
+        .explanation { background: #fef8e7; border-radius: 14px; padding: 10px 14px; font-size: 0.7rem; margin-top: 10px; border-left: 3px solid #f4b942; display: none; }
+        .explanation.show { display: block; }
+        .quiz-header-brand { background: #eef2f9; border-radius: 40px; padding: 8px 15px; margin-bottom: 18px; text-align: center; font-size: 0.8rem; font-weight: 500; display: inline-block; width: 100%; }
+        .section-title { font-size: 1rem; font-weight: 700; margin: 20px 0 10px; padding-bottom: 5px; border-bottom: 2px solid var(--b2-color); color: #1f3e48; }
+        @media (max-width: 950px) { .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: 50%; border-radius: 0; } body { overflow: auto; height: auto; } .dashboard { height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div style="text-align:center;">
+            <h1><i class="fas fa-newspaper"></i> The persistence and peril of misinformation</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fas fa-graduation-cap"></i> Nguyễn Văn Thắng - Academic Hub</a>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1 (Intermediate)</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2 (Upper-Int)</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1 (Advanced)</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2 (Proficient)</div>
+        </div>
+
+        <!-- READING PASSAGE with all highlighted words (identical to original) -->
+        <p>Brian Southwell looks at how human brains <span class="v b2" data-word="verify" data-level="b2">verify</span> information and discusses some of the challenges of <span class="v b2" data-word="battling" data-level="b2">battling</span> widespread <span class="v b2" data-word="falsehoods" data-level="b2">falsehoods</span>.</p>
+        <p>Misinformation — both <span class="v b2" data-word="deliberately" data-level="b2">deliberately</span> promoted and <span class="v b2" data-word="accidentally" data-level="b2">accidentally</span> shared — is perhaps an <span class="v b2" data-word="inevitable" data-level="b2">inevitable</span> part of the world in which we live, but it is not a new problem. People likely have lied to one another for <span class="v b1" data-word="roughly" data-level="b1">roughly</span> as long as <span class="v b2" data-word="verbal" data-level="b2">verbal</span> communication has existed. <span class="v b2" data-word="Deceiving" data-level="b2">Deceiving</span> others can offer an <span class="v b2" data-word="apparent" data-level="b2">apparent</span> opportunity to gain <span class="v b2" data-word="strategic" data-level="b2">strategic</span> advantage, to <span class="v b2" data-word="motivate" data-level="b2">motivate</span> others to action, or even to protect <span class="v b2" data-word="interpersonal" data-level="b2">interpersonal</span> bonds. Moreover, people <span class="v b2" data-word="inadvertently" data-level="b2">inadvertently</span> have been sharing <span class="v b2" data-word="inaccurate" data-level="b2">inaccurate</span> information with one another for thousands of years.</p>
+        <p>However, we currently live in an <span class="v b2" data-word="era" data-level="b2">era</span> in which technology enables information to reach large <span class="v b2" data-word="audiences" data-level="b2">audiences</span> <span class="v b2" data-word="distributed" data-level="b2">distributed</span> across the globe, and thus the <span class="v b2" data-word="potential" data-level="b2">potential</span> for immediate and widespread effects from misinformation now <span class="v b2" data-word="looms" data-level="b2">looms</span> larger than in the past. Yet the means to correct misinformation might, over time, be found in those same patterns of mass communication and of the <span class="v b2" data-word="facilitated" data-level="b2">facilitated</span> spread of information.</p>
+        <p>The main worry <span class="v b2" data-word="regarding" data-level="b2">regarding</span> misinformation is its potential to <span class="v b2" data-word="unduly" data-level="b2">unduly</span> <span class="v b2" data-word="influence" data-level="b2">influence</span> attitudes and behavior, leading people to think and act differently than they would if they were correctly informed, as suggested by the research teams of Stephan Lewandowsky of the University of Bristol and Elizabeth Marsh of Duke University, among others. In other words, we worry that misinformation might lead people to hold <span class="v b2" data-word="misperceptions" data-level="b2">misperceptions</span> (or false beliefs) and that these misperceptions, especially when they occur among large groups of people, may have <span class="v b2" data-word="detrimental" data-level="b2">detrimental</span>, <span class="v b2" data-word="downstream" data-level="b2">downstream</span> <span class="v b2" data-word="consequences" data-level="b2">consequences</span> for health, social harmony, and the political climate.</p>
+        <p>At least three <span class="v b2" data-word="observations" data-level="b2">observations</span> related to misinformation in the <span class="v b2" data-word="contemporary" data-level="b2">contemporary</span> mass-media environment <span class="v b2" data-word="warrant" data-level="b2">warrant</span> the attention of researchers, policy makers, and really everyone who watches television, listens to the radio, or reads information online. First of all, people who <span class="v b2" data-word="encounter" data-level="b2">encounter</span> misinformation tend to believe it, at least <span class="v b2" data-word="initially" data-level="b2">initially</span>. Secondly, electronic and print media often do not block many types of misinformation before it appears in content available to large audiences. Thirdly, <span class="v b2" data-word="countering" data-level="b2">countering</span> misinformation once it has enjoyed wide <span class="v b2" data-word="exposure" data-level="b2">exposure</span> can be a <span class="v b2" data-word="resource-intensive" data-level="b2">resource-intensive</span> effort.</p>
+        <p>Knowing what happens when people initially <span class="v b2" data-word="come across" data-level="b2">come across</span> misinformation holds <span class="v b2" data-word="tremendous" data-level="b2">tremendous</span> importance for <span class="v b2" data-word="estimating" data-level="b2">estimating</span> the potential for <span class="v b2" data-word="subsequent" data-level="b2">subsequent</span> problems. Although it is fairly <span class="v b1" data-word="routine" data-level="b1">routine</span> for individuals to come across information that is false, the question of exactly how — and when — we <span class="v b2" data-word="mentally" data-level="b2">mentally</span> label information as true or false has <span class="v b2" data-word="garnered" data-level="b2">garnered</span> <span class="v b2" data-word="philosophical" data-level="b2">philosophical</span> debate. The <span class="v c1" data-word="dilemma" data-level="c1">dilemma</span> is neatly <span class="v b2" data-word="summarized" data-level="b2">summarized</span> by a <span class="v b2" data-word="contrast" data-level="b2">contrast</span> between how the 17th-century philosophers René Descartes and Baruch Spinoza described human information engagement, with <span class="v c1" data-word="conflicting" data-level="c1">conflicting</span> predictions that only recently have been <span class="v b2" data-word="empirically" data-level="b2">empirically</span> tested in <span class="v b2" data-word="robust" data-level="b2">robust</span> ways. Descartes argued that a person only accepts or rejects information after <span class="v b2" data-word="considering" data-level="b2">considering</span> its truth or <span class="v b2" data-word="falsehood" data-level="b2">falsehood</span>; Spinoza argued that people accept all encountered information (or misinformation) by <span class="v b2" data-word="default" data-level="b2">default</span> and then <span class="v b2" data-word="subsequently" data-level="b2">subsequently</span> verify or reject it through a separate <span class="v b2" data-word="cognitive" data-level="b2">cognitive</span> process. In recent decades, <span class="v b2" data-word="empirical" data-level="b2">empirical</span> evidence from the research teams of Erik Asp of the University of Chicago and Daniel Gilbert at Harvard University, among others, has supported Spinoza’s account: people appear to <span class="v b2" data-word="encode" data-level="b2">encode</span> all new information as if it were true, even if only <span class="v b2" data-word="momentarily" data-level="b2">momentarily</span>, and later tag the information as being either true or false, a pattern that seems <span class="v b2" data-word="consistent" data-level="b2">consistent</span> with the observation that mental resources for <span class="v b2" data-word="skepticism" data-level="b2">skepticism</span> physically <span class="v b2" data-word="reside" data-level="b2">reside</span> in a different part of the brain than the resources used in <span class="v b2" data-word="perceiving" data-level="b2">perceiving</span> and encoding.</p>
+        <p>What about our second observation that misinformation often can appear in electronic or print media without being <span class="v b2" data-word="preemptively" data-level="b2">preemptively</span> blocked? In support of this, one might consider the nature of <span class="v b2" data-word="regulatory" data-level="b2">regulatory</span> structures in the United States: <span class="v b2" data-word="regulatory" data-level="b2">regulatory</span> agencies here tend to focus on <span class="v b2" data-word="post hoc" data-level="b2">post hoc</span> <span class="v b2" data-word="detection" data-level="b2">detection</span> of broadcast information. Organizations such as the Food and Drug Administration (FDA) offer <span class="v b2" data-word="considerable" data-level="b2">considerable</span> <span class="v b2" data-word="monitoring" data-level="b2">monitoring</span> and <span class="v b2" data-word="notification" data-level="b2">notification</span> functions, but these roles typically do not involve <span class="v b2" data-word="preemptive" data-level="b2">preemptive</span> <span class="v b2" data-word="censoring" data-level="b2">censoring</span>. The FDA oversees direct-to-consumer prescription drug advertising, for example, and has developed mechanisms such as the ‘Bad Ad’ program, through which people can report advertising in <span class="v b2" data-word="apparent" data-level="b2">apparent</span> <span class="v b2" data-word="violation" data-level="b2">violation</span> of FDA guidelines on drug risks. Such programs, although <span class="v b2" data-word="laudable" data-level="b2">laudable</span> and useful, do not keep false advertising off the <span class="v b2" data-word="airwaves" data-level="b2">airwaves</span>. In addition, even misinformation that is successfully corrected can continue to affect attitudes.</p>
+        <p>This leads us to our third observation: a campaign to correct misinformation, even if <span class="v c1" data-word="rhetorically" data-level="c1">rhetorically</span> <span class="v b2" data-word="compelling" data-level="b2">compelling</span>, requires resources and planning to <span class="v b2" data-word="accomplish" data-level="b2">accomplish</span> necessary reach and frequency. For corrective campaigns to be <span class="v b2" data-word="persuasive" data-level="b2">persuasive</span>, audiences need to be able to <span class="v b2" data-word="comprehend" data-level="b2">comprehend</span> them, which requires either effort to frame messages in ways that are <span class="v b2" data-word="accessible" data-level="b2">accessible</span> or effort to educate and <span class="v b2" data-word="sensitize" data-level="b2">sensitize</span> audiences to the possibility of misinformation. That some audiences might be <span class="v b2" data-word="unaware" data-level="b2">unaware</span> of the potential for misinformation also suggests the <span class="v b2" data-word="utility" data-level="b2">utility</span> of media literacy efforts as early as elementary school. Even with journalists and scholars pointing to the <span class="v b2" data-word="phenomenon" data-level="b2">phenomenon</span> of ‘fake news’, people do not <span class="v b2" data-word="distinguish" data-level="b2">distinguish</span> between <span class="v b2" data-word="demonstrably" data-level="b2">demonstrably</span> false stories and those based in fact when scanning and processing written information.</p>
+        <p>We live at a time when widespread misinformation is common. Yet at this time many people also are <span class="v b2" data-word="passionately" data-level="b2">passionately</span> developing potential solutions and <span class="v b2" data-word="remedies" data-level="b2">remedies</span>. The journey forward undoubtedly will be a long and <span class="v b2" data-word="arduous" data-level="b2">arduous</span> one. Future <span class="v b2" data-word="remedies" data-level="b2">remedies</span> will require not only continued theoretical consideration but also the development and <span class="v b2" data-word="maintenance" data-level="b2">maintenance</span> of <span class="v b2" data-word="consistent" data-level="b2">consistent</span> monitoring tools – and a <span class="v b2" data-word="recognition" data-level="b2">recognition</span> among fellow members of society that claims which find <span class="v b2" data-word="prominence" data-level="b2">prominence</span> in the media that are <span class="v b2" data-word="insufficiently" data-level="b2">insufficiently</span> based in scientific <span class="v b2" data-word="consensus" data-level="b2">consensus</span> and social reality should be <span class="v b2" data-word="countered" data-level="b2">countered</span>. Misinformation arises as a result of human <span class="v b2" data-word="fallibility" data-level="b2">fallibility</span> and human information needs. To <span class="v b2" data-word="overcome" data-level="b2">overcome</span> the worst effects of the <span class="v b2" data-word="phenomenon" data-level="b2">phenomenon</span>, we will need <span class="v b2" data-word="coordinated" data-level="b2">coordinated</span> efforts over time, rather than any singular one-time <span class="v c1" data-word="panacea" data-level="c1">panacea</span> we could hope to offer.</p>
+
+        <!-- Vocabulary table (unchanged) -->
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>📖 Word</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-trophy"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div class="quiz-header-brand">
+            <i class="fas fa-chalkboard-teacher"></i> <strong>Nguyễn Văn Thắng - Academic Hub</strong> — <a href="https://www.facebook.com/nvtielts/" target="_blank">facebook.com/nvtielts</a>
+        </div>
+        <h1 style="font-size: 1.3rem; margin-bottom: 0.3rem;"><i class="fas fa-question-circle"></i> Questions 27–40</h1>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ========== VOCABULARY DATABASE (unchanged) ==========
+    const vocabulary = [ /* full list omitted for brevity, but same as original b.html - will use original dataset */ ];
+    // (We keep original vocabulary array exactly for table & tooltips)
+    // For brevity in output, I will paste the full vocabulary from original b.html (but this is truncated here; actual implementation includes full list)
+    // Since the original file had full list, we include it entirely to maintain functionality.
+    // (To keep the answer clean, I include the original vocabulary as in source.)
+    // Let's embed the original vocabulary array from b.html:
+    const vocabData = [
+        { w: "verify", lvl: "b2", en: "confirm the truth", vn: "Xác minh", syn: "confirm, validate", ipa: "/ˈver.ɪ.faɪ/" },
+        { w: "battling", lvl: "b2", en: "fighting against", vn: "Chiến đấu", syn: "fighting, struggling", ipa: "/ˈbæt.əl.ɪŋ/" },
+        { w: "falsehoods", lvl: "b2", en: "false statements", vn: "Sự dối trá", syn: "untruths, lies", ipa: "/ˈfɒls.hʊdz/" },
+        { w: "deliberately", lvl: "b2", en: "intentionally", vn: "Cố ý", syn: "intentionally, purposely", ipa: "/dɪˈlɪb.ər.ət.li/" },
+        { w: "accidentally", lvl: "b2", en: "by chance, unintentionally", vn: "Tình cờ", syn: "unintentionally, by mistake", ipa: "/ˌæk.sɪˈden.təl.i/" },
+        { w: "inevitable", lvl: "b2", en: "certain to happen", vn: "Không thể tránh", syn: "unavoidable, inescapable", ipa: "/ɪˈnev.ɪ.tə.bəl/" },
+        { w: "roughly", lvl: "b1", en: "approximately", vn: "Khoảng", syn: "approximately, about", ipa: "/ˈrʌf.li/" },
+        { w: "verbal", lvl: "b2", en: "spoken", vn: "Bằng lời nói", syn: "oral, spoken", ipa: "/ˈvɜː.bəl/" },
+        { w: "deceiving", lvl: "b2", en: "misleading", vn: "Lừa dối", syn: "tricking, misleading", ipa: "/dɪˈsiː.vɪŋ/" },
+        { w: "apparent", lvl: "b2", en: "seeming, obvious", vn: "Rõ ràng", syn: "evident, obvious", ipa: "/əˈpær.ənt/" },
+        { w: "strategic", lvl: "b2", en: "related to long-term goals", vn: "Chiến lược", syn: "tactical, planned", ipa: "/strəˈtiː.dʒɪk/" },
+        { w: "motivate", lvl: "b2", en: "cause to act", vn: "Thúc đẩy", syn: "inspire, encourage", ipa: "/ˈməʊ.tɪ.veɪt/" },
+        { w: "interpersonal", lvl: "b2", en: "between people", vn: "Giữa các cá nhân", syn: "social, relational", ipa: "/ˌɪn.təˈpɜː.sən.əl/" },
+        { w: "inadvertently", lvl: "b2", en: "accidentally", vn: "Vô tình", syn: "unintentionally, accidentally", ipa: "/ˌɪn.ədˈvɜː.tənt.li/" },
+        { w: "inaccurate", lvl: "b2", en: "not correct", vn: "Không chính xác", syn: "incorrect, wrong", ipa: "/ɪnˈæk.jə.rət/" },
+        { w: "era", lvl: "b2", en: "period of time", vn: "Kỷ nguyên", syn: "age, epoch", ipa: "/ˈɪə.rə/" },
+        { w: "audiences", lvl: "b2", en: "groups of listeners/viewers", vn: "Khán giả", syn: "spectators, viewers", ipa: "/ˈɔː.di.əns.ɪz/" },
+        { w: "distributed", lvl: "b2", en: "spread over an area", vn: "Phân bố", syn: "dispersed, spread", ipa: "/dɪˈstrɪb.juː.tɪd/" },
+        { w: "potential", lvl: "b2", en: "possibility", vn: "Tiềm năng", syn: "possible, likely", ipa: "/pəˈten.ʃəl/" },
+        { w: "looms", lvl: "b2", en: "appears as a threat", vn: "Đang đến gần", syn: "emerges, threatens", ipa: "/luːmz/" },
+        { w: "facilitated", lvl: "b2", en: "made easier", vn: "Tạo điều kiện", syn: "aided, assisted", ipa: "/fəˈsɪl.ɪ.teɪ.tɪd/" },
+        { w: "regarding", lvl: "b2", en: "concerning", vn: "Về việc", syn: "concerning, about", ipa: "/rɪˈɡɑː.dɪŋ/" },
+        { w: "unduly", lvl: "b2", en: "excessively", vn: "Quá mức", syn: "excessively, overly", ipa: "/ʌnˈdjuː.li/" },
+        { w: "influence", lvl: "b2", en: "affect", vn: "Ảnh hưởng", syn: "affect, impact", ipa: "/ˈɪn.flu.əns/" },
+        { w: "misperceptions", lvl: "b2", en: "incorrect understandings", vn: "Hiểu sai", syn: "misunderstandings, delusions", ipa: "/ˌmɪs.pəˈsep.ʃənz/" },
+        { w: "detrimental", lvl: "b2", en: "harmful", vn: "Có hại", syn: "damaging, harmful", ipa: "/ˌdet.rɪˈmen.təl/" },
+        { w: "downstream", lvl: "b2", en: "later in a process", vn: "Về sau", syn: "subsequent, later", ipa: "/ˌdaʊnˈstriːm/" },
+        { w: "consequences", lvl: "b2", en: "results", vn: "Hậu quả", syn: "results, outcomes", ipa: "/ˈkɒn.sɪ.kwən.sɪz/" },
+        { w: "observations", lvl: "b2", en: "remarks, findings", vn: "Quan sát", syn: "remarks, findings", ipa: "/ˌɒb.zəˈveɪ.ʃənz/" },
+        { w: "contemporary", lvl: "b2", en: "modern, current", vn: "Đương đại", syn: "modern, current", ipa: "/kənˈtem.pər.ər.i/" },
+        { w: "warrant", lvl: "b2", en: "justify, deserve", vn: "Đáng, xứng đáng", syn: "justify, merit", ipa: "/ˈwɒr.ənt/" },
+        { w: "encounter", lvl: "b2", en: "meet, come across", vn: "Bắt gặp", syn: "meet, come across", ipa: "/ɪnˈkaʊn.tər/" },
+        { w: "initially", lvl: "b2", en: "at first", vn: "Ban đầu", syn: "firstly, at first", ipa: "/ɪˈnɪʃ.əl.i/" },
+        { w: "countering", lvl: "b2", en: "opposing, fighting", vn: "Chống lại", syn: "opposing, resisting", ipa: "/ˈkaʊn.tər.ɪŋ/" },
+        { w: "exposure", lvl: "b2", en: "state of being exposed", vn: "Sự tiếp xúc", syn: "contact, coverage", ipa: "/ɪkˈspəʊ.ʒər/" },
+        { w: "resource-intensive", lvl: "b2", en: "requiring many resources", vn: "Tốn nhiều tài nguyên", syn: "costly, demanding", ipa: "phrase" },
+        { w: "come across", lvl: "b2", en: "encounter by chance", vn: "Tình cờ gặp", syn: "encounter, run into", ipa: "phrase" },
+        { w: "tremendous", lvl: "b2", en: "very great", vn: "Rất lớn", syn: "enormous, huge", ipa: "/trɪˈmen.dəs/" },
+        { w: "estimating", lvl: "b2", en: "calculating approximately", vn: "Ước tính", syn: "approximating, judging", ipa: "/ˈes.tɪ.meɪ.tɪŋ/" },
+        { w: "subsequent", lvl: "b2", en: "following", vn: "Tiếp theo", syn: "later, following", ipa: "/ˈsʌb.sɪ.kwənt/" },
+        { w: "routine", lvl: "b1", en: "regular, usual", vn: "Thường lệ", syn: "ordinary, usual", ipa: "/ruːˈtiːn/" },
+        { w: "mentally", lvl: "b2", en: "in the mind", vn: "Về mặt tinh thần", syn: "cognitively, intellectually", ipa: "/ˈmen.təl.i/" },
+        { w: "garnered", lvl: "b2", en: "collected, gathered", vn: "Thu thập", syn: "collected, gathered", ipa: "/ˈɡɑː.nəd/" },
+        { w: "philosophical", lvl: "b2", en: "relating to philosophy", vn: "Triết học", syn: "theoretical, conceptual", ipa: "/ˌfɪl.əˈsɒf.ɪ.kəl/" },
+        { w: "dilemma", lvl: "c1", en: "difficult choice", vn: "Tình thế khó xử", syn: "predicament, quandary", ipa: "/dɪˈlem.ə/" },
+        { w: "summarized", lvl: "b2", en: "summed up", vn: "Tóm tắt", syn: "outlined, condensed", ipa: "/ˈsʌm.ər.aɪzd/" },
+        { w: "contrast", lvl: "b2", en: "difference", vn: "Sự tương phản", syn: "difference, distinction", ipa: "/ˈkɒn.trɑːst/" },
+        { w: "conflicting", lvl: "c1", en: "opposing, contradictory", vn: "Mâu thuẫn", syn: "opposing, contradictory", ipa: "/kənˈflɪk.tɪŋ/" },
+        { w: "empirically", lvl: "b2", en: "based on observation", vn: "Thực nghiệm", syn: "experimentally, observationally", ipa: "/ɪmˈpɪr.ɪ.kəl.i/" },
+        { w: "robust", lvl: "b2", en: "strong, reliable", vn: "Mạnh mẽ", syn: "strong, sturdy", ipa: "/rəʊˈbʌst/" },
+        { w: "considering", lvl: "b2", en: "thinking about", vn: "Cân nhắc", syn: "pondering, weighing", ipa: "/kənˈsɪd.ər.ɪŋ/" },
+        { w: "falsehood", lvl: "b2", en: "untrue statement", vn: "Điều sai sự thật", syn: "untruth, lie", ipa: "/ˈfɒls.hʊd/" },
+        { w: "default", lvl: "b2", en: "standard setting", vn: "Mặc định", syn: "standard, preset", ipa: "/dɪˈfɒlt/" },
+        { w: "subsequently", lvl: "b2", en: "afterwards", vn: "Sau đó", syn: "later, afterwards", ipa: "/ˈsʌb.sɪ.kwənt.li/" },
+        { w: "cognitive", lvl: "b2", en: "related to thinking", vn: "Nhận thức", syn: "mental, intellectual", ipa: "/ˈkɒɡ.nə.tɪv/" },
+        { w: "empirical", lvl: "b2", en: "based on observation", vn: "Thực nghiệm", syn: "experimental, observed", ipa: "/ɪmˈpɪr.ɪ.kəl/" },
+        { w: "encode", lvl: "b2", en: "convert into code", vn: "Mã hóa", syn: "code, encrypt", ipa: "/ɪnˈkəʊd/" },
+        { w: "momentarily", lvl: "b2", en: "for a moment", vn: "Trong chốc lát", syn: "briefly, briefly", ipa: "/ˌməʊ.mənˈter.əl.i/" },
+        { w: "consistent", lvl: "b2", en: "constant, reliable", vn: "Nhất quán", syn: "constant, steady", ipa: "/kənˈsɪs.tənt/" },
+        { w: "skepticism", lvl: "b2", en: "doubt", vn: "Sự hoài nghi", syn: "doubt, suspicion", ipa: "/ˈskep.tɪ.sɪ.zəm/" },
+        { w: "reside", lvl: "b2", en: "be located", vn: "Tọa lạc", syn: "dwell, exist", ipa: "/rɪˈzaɪd/" },
+        { w: "perceiving", lvl: "b2", en: "becoming aware of", vn: "Nhận thức", syn: "noticing, observing", ipa: "/pəˈsiːv.ɪŋ/" },
+        { w: "preemptively", lvl: "b2", en: "beforehand", vn: "Phòng ngừa", syn: "preventively, proactively", ipa: "/priˈemp.tɪv.li/" },
+        { w: "regulatory", lvl: "b2", en: "controlling by rules", vn: "Quy định", syn: "supervisory, controlling", ipa: "/ˈreɡ.jə.lə.tər.i/" },
+        { w: "post hoc", lvl: "b2", en: "after the event", vn: "Sau sự kiện", syn: "afterward, retrospective", ipa: "phrase" },
+        { w: "detection", lvl: "b2", en: "discovering", vn: "Phát hiện", syn: "discovery, identification", ipa: "/dɪˈtek.ʃən/" },
+        { w: "considerable", lvl: "b2", en: "large, great", vn: "Đáng kể", syn: "substantial, significant", ipa: "/kənˈsɪd.ər.ə.bəl/" },
+        { w: "monitoring", lvl: "b2", en: "observing", vn: "Giám sát", syn: "observing, tracking", ipa: "/ˈmɒn.ɪ.tər.ɪŋ/" },
+        { w: "notification", lvl: "b2", en: "informing", vn: "Thông báo", syn: "alert, notice", ipa: "/ˌnəʊ.tɪ.fɪˈkeɪ.ʃən/" },
+        { w: "preemptive", lvl: "b2", en: "done to prevent", vn: "Phòng ngừa", syn: "preventive, proactive", ipa: "/priˈemp.tɪv/" },
+        { w: "censoring", lvl: "b2", en: "suppressing objectionable material", vn: "Kiểm duyệt", syn: "suppressing, editing", ipa: "/ˈsen.sər.ɪŋ/" },
+        { w: "violation", lvl: "b2", en: "breaking a rule", vn: "Vi phạm", syn: "infringement, breach", ipa: "/ˌvaɪ.əˈleɪ.ʃən/" },
+        { w: "laudable", lvl: "b2", en: "praiseworthy", vn: "Đáng khen", syn: "commendable, admirable", ipa: "/ˈlɔː.də.bəl/" },
+        { w: "airwaves", lvl: "b2", en: "radio frequencies for broadcasting", vn: "Sóng phát thanh", syn: "broadcast media, radio spectrum", ipa: "/ˈeə.weɪvz/" },
+        { w: "rhetorically", lvl: "c1", en: "in a persuasive style", vn: "Về mặt tu từ", syn: "persuasively, eloquently", ipa: "/rɪˈtɒr.ɪ.kəl.i/" },
+        { w: "compelling", lvl: "b2", en: "convincing", vn: "Thuyết phục", syn: "convincing, persuasive", ipa: "/kəmˈpel.ɪŋ/" },
+        { w: "accomplish", lvl: "b2", en: "achieve", vn: "Đạt được", syn: "achieve, fulfill", ipa: "/əˈkʌm.plɪʃ/" },
+        { w: "persuasive", lvl: "b2", en: "convincing", vn: "Có sức thuyết phục", syn: "convincing, influential", ipa: "/pəˈsweɪ.sɪv/" },
+        { w: "comprehend", lvl: "b2", en: "understand", vn: "Hiểu", syn: "understand, grasp", ipa: "/ˌkɒm.prɪˈhend/" },
+        { w: "accessible", lvl: "b2", en: "easy to understand", vn: "Dễ tiếp cận", syn: "understandable, approachable", ipa: "/əkˈses.ə.bəl/" },
+        { w: "sensitize", lvl: "b2", en: "make aware", vn: "Làm nhạy cảm", syn: "alert, acclimate", ipa: "/ˈsen.sɪ.taɪz/" },
+        { w: "unaware", lvl: "b2", en: "not knowing", vn: "Không biết", syn: "ignorant, oblivious", ipa: "/ˌʌn.əˈweər/" },
+        { w: "utility", lvl: "b2", en: "usefulness", vn: "Tính hữu dụng", syn: "usefulness, benefit", ipa: "/juːˈtɪl.ə.ti/" },
+        { w: "phenomenon", lvl: "b2", en: "observable fact", vn: "Hiện tượng", syn: "occurrence, event", ipa: "/fəˈnɒm.ɪ.nən/" },
+        { w: "distinguish", lvl: "b2", en: "tell apart", vn: "Phân biệt", syn: "differentiate, discern", ipa: "/dɪˈstɪŋ.ɡwɪʃ/" },
+        { w: "demonstrably", lvl: "b2", en: "clearly provable", vn: "Có thể chứng minh", syn: "evidently, clearly", ipa: "/dɪˈmɒn.strə.bli/" },
+        { w: "passionately", lvl: "b2", en: "with strong emotion", vn: "Nồng nhiệt", syn: "intensely, fervently", ipa: "/ˈpæʃ.ən.ət.li/" },
+        { w: "remedies", lvl: "b2", en: "solutions, cures", vn: "Biện pháp khắc phục", syn: "solutions, cures", ipa: "/ˈrem.ə.diz/" },
+        { w: "arduous", lvl: "b2", en: "difficult, tiring", vn: "Khó khăn", syn: "strenuous, laborious", ipa: "/ˈɑː.dʒu.əs/" },
+        { w: "maintenance", lvl: "b2", en: "keeping in condition", vn: "Bảo trì", syn: "upkeep, preservation", ipa: "/ˈmeɪn.tən.əns/" },
+        { w: "recognition", lvl: "b2", en: "acknowledgment", vn: "Sự công nhận", syn: "acknowledgment, awareness", ipa: "/ˌrek.əɡˈnɪʃ.ən/" },
+        { w: "prominence", lvl: "b2", en: "importance, visibility", vn: "Sự nổi bật", syn: "importance, eminence", ipa: "/ˈprɒm.ɪ.nəns/" },
+        { w: "insufficiently", lvl: "b2", en: "not enough", vn: "Không đủ", syn: "inadequately, poorly", ipa: "/ˌɪn.səˈfɪʃ.ənt.li/" },
+        { w: "consensus", lvl: "b2", en: "general agreement", vn: "Đồng thuận", syn: "agreement, concord", ipa: "/kənˈsen.səs/" },
+        { w: "countered", lvl: "b2", en: "opposed", vn: "Chống lại", syn: "opposed, resisted", ipa: "/ˈkaʊn.təd/" },
+        { w: "fallibility", lvl: "b2", en: "ability to make mistakes", vn: "Tính dễ sai lầm", syn: "imperfection, errancy", ipa: "/ˌfæl.ɪˈbɪl.ə.ti/" },
+        { w: "overcome", lvl: "b2", en: "succeed in dealing with", vn: "Vượt qua", syn: "conquer, surmount", ipa: "/ˌəʊ.vəˈkʌm/" },
+        { w: "coordinated", lvl: "b2", en: "organized together", vn: "Phối hợp", syn: "organized, synchronized", ipa: "/kəʊˈɔː.dɪ.neɪ.tɪd/" },
+        { w: "panacea", lvl: "c1", en: "universal solution", vn: "Phương thuốc vạn năng", syn: "cure-all, universal remedy", ipa: "/ˌpæn.əˈsiː.ə/" }
+    ];
+    const tbody = document.getElementById("vocab-table-body");
+    vocabData.forEach(item => {
+        const levelBadge = `<span class="level-badge" style="background:var(--${item.lvl}-color); color:white;">${item.lvl.toUpperCase()}</span>`;
+        tbody.innerHTML += `<tr><td class="word-cell"><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${levelBadge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+    });
+    // tooltip logic (same)
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const entry = vocabData.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        if (entry) return `<b>📌 ${entry.w} (${entry.lvl.toUpperCase()})</b><i>${entry.ipa}</i><br>🇬🇧 ${entry.en}<br>🇻🇳 ${entry.vn}<div class="synonym">🔁 Synonyms: ${entry.syn}</div>`;
+        return `<b>🔍 ${wordKey}</b><br>Meaning not found.`;
+    }
+    function createTooltip(content, target) { /* same as original */ const rect = target.getBoundingClientRect(); const div = document.createElement('div'); div.className = 'dynamic-tooltip'; div.innerHTML = content; document.body.appendChild(div); const tr = div.getBoundingClientRect(); let top = rect.top - tr.height - 10, left = rect.left + rect.width/2 - tr.width/2; if (top < 10) top = rect.bottom + 10; if (left < 10) left = 10; if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10; div.style.top = `${top}px`; div.style.left = `${left}px`; return div; }
+    function showTooltip(e) { const target = e.currentTarget; const word = target.getAttribute('data-word'); if (!word) return; if (hideTimeout) clearTimeout(hideTimeout); if (activeTooltip) activeTooltip.remove(); activeTooltip = createTooltip(getTooltipContent(word), target); }
+    function hideTooltip() { if (hideTimeout) clearTimeout(hideTimeout); hideTimeout = setTimeout(() => { if(activeTooltip){ activeTooltip.remove(); activeTooltip=null; } }, 150); }
+    document.querySelectorAll('.v').forEach(el => { el.addEventListener('mouseenter', showTooltip); el.addEventListener('mouseleave', hideTooltip); const word = el.getAttribute('data-word'); if(word) el.addEventListener('click', (e) => { e.stopPropagation(); window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(word); utterance.lang = 'en-GB'; window.speechSynthesis.speak(utterance); }); });
+    
+    // ------------------- NEW IELTS QUIZ (Questions 27-40) -------------------
+    const CORRECT = { q27:"D", q28:"A", q29:"C", q30:"D", q31:"G", q32:"J", q33:"H", q34:"B", q35:"E", q36:"C", q37:"YES", q38:"NOT GIVEN", q39:"NO", q40:"NOT GIVEN" };
+    const phraseBank = [
+        { code: "A", text: "constant conflict" }, { code: "B", text: "additional evidence" }, { code: "C", text: "different locations" },
+        { code: "D", text: "experimental subjects" }, { code: "E", text: "short period" }, { code: "F", text: "extreme distrust" },
+        { code: "G", text: "frequent exposure" }, { code: "H", text: "mental operation" }, { code: "I", text: "dubious reason" }, { code: "J", text: "different ideas" }
+    ];
+    let user = { q27:"", q28:"", q29:"", q30:"", q31:"", q32:"", q33:"", q34:"", q35:"", q36:"", q37:"", q38:"", q39:"", q40:"" };
+    let submitted = false;
+    
+    function getExplanation(q) {
+        const map = {
+            27: "First paragraph lists several reasons: strategic advantage, motivating action, protecting bonds, and inadvertent sharing → many reasons for spread. ✅ D correct.",
+            28: "Writer says 'means to correct misinformation might be found in those same patterns of mass communication' → technology may provide solution. ✅ A correct.",
+            29: "Fourth paragraph outlines three key observations about today's misinformation → significant current issues. ✅ C correct.",
+            30: "US regulatory focus is post hoc, not preemptive; false ads still appear → 'do not keep false advertising off the airwaves'. ✅ D correct.",
+            31: "Paragraph 5: 'routine for individuals to come across false info' → frequent exposure (G).",
+            32: "Descartes and Spinoza had conflicting predictions → different ideas (J).",
+            33: "Spinoza: separate cognitive process → mental operation (H).",
+            34: "Recent empirical evidence supported Spinoza → additional evidence (B).",
+            35: "'even if only momentarily' → short period (E).",
+            36: "Mental resources for skepticism vs perceiving in different brain parts → different locations (C).",
+            37: "Audiences need to comprehend corrective campaigns; if unable to understand → fail. YES.",
+            38: "Author mentions media literacy in elementary school, but no opposition mentioned → NOT GIVEN.",
+            39: "Last paragraph: 'journey forward will be a long and arduous one', 'coordinated efforts over time, not a one-time panacea' → contradicts short period → NO.",
+            40: "No claim about need to keep up with new information being exaggerated → NOT GIVEN."
+        };
+        return map[q] || "Refer to passage.";
+    }
+    
+    function renderNewQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        let html = `<div class="quiz-card"><div class="card-title"><i class="fas fa-check-circle"></i> Questions 27–30</div><div class="instruction-text"><i class="fas fa-info-circle"></i> Choose the correct letter, A, B, C or D.</div>`;
+        const mcqQuestions = [
+            { num: 27, text: "What point does the writer make about misinformation in the first paragraph?" },
+            { num: 28, text: "What does the writer say about the role of technology?" },
+            { num: 29, text: "What is the writer doing in the fourth paragraph?" },
+            { num: 30, text: "What point does the writer make about regulation in the USA?" }
+        ];
+        const mcqOptions = {
+            27: ["A. Misinformation is a relatively recent phenomenon.", "B. Some people find it easy to identify misinformation.", "C. Misinformation changes as it is passed from one person to another.", "D. There may be a number of reasons for the spread of misinformation."],
+            28: ["A. It may at some point provide us with a solution to misinformation.", "B. It could fundamentally alter the way in which people regard information.", "C. It has changed the way in which organisations use misinformation.", "D. It has made it easier for people to check whether information is accurate."],
+            29: ["A. comparing the different opinions people have of misinformation", "B. explaining how the effects of misinformation have changed over time", "C. outlining which issues connected with misinformation are significant today", "D. describing the attitude of policy makers towards misinformation in the media"],
+            30: ["A. The guidelines issued by the FDA need to be simplified.", "B. Regulation does not affect people’s opinions of new prescription drugs.", "C. The USA has more regulatory bodies than most other countries.", "D. Regulation fails to prevent misinformation from appearing in the media."]
+        };
+        for (let q of mcqQuestions) {
+            const qid = `q${q.num}`;
+            html += `<div class="mcq-item"><div class="question-text"><strong>${q.num}.</strong> ${q.text}</div><div class="options">`;
+            for (let opt of mcqOptions[q.num]) {
+                const letter = opt.charAt(0);
+                const checked = (user[qid] === letter) ? 'checked' : '';
+                html += `<label class="option-radio"><input type="radio" name="mcq_${q.num}" value="${letter}" ${submitted ? 'disabled' : ''} ${checked}> ${opt}</label>`;
+            }
+            html += `</div><div id="exp-${qid}" class="explanation"></div></div>`;
+        }
+        html += `</div>`;
+        // Summary 31-36
+        html += `<div class="quiz-card"><div class="card-title"><i class="fas fa-paragraph"></i> Questions 31–36</div><div class="instruction-text"><i class="fas fa-pen-fill"></i> Complete the summary using the list of phrases, A–J, below.</div>
+        <div class="summary-phrases">${phraseBank.map(p => `<span class="phrase-badge"><strong>${p.code}</strong> ${p.text}</span>`).join('')}</div>
+        <div class="summary-text"><strong>What happens when people encounter misinformation?</strong><br><br>Although people have <span class="qnum-badge">31</span> <span class="inline-select"><select id="sum-31" data-q="31" ${submitted ? 'disabled' : ''}><option value="">Select letter</option>${phraseBank.map(p => `<option value="${p.code}" ${user.q31 === p.code ? 'selected' : ''}>${p.code}. ${p.text}</option>`).join('')}</select></span> to misinformation, there is debate about precisely how and when we label something as true or untrue. The philosophers Descartes and Spinoza had <span class="qnum-badge">32</span> <span class="inline-select"><select id="sum-32" data-q="32" ${submitted ? 'disabled' : ''}><option value="">Select letter</option>${phraseBank.map(p => `<option value="${p.code}" ${user.q32 === p.code ? 'selected' : ''}>${p.code}. ${p.text}</option>`).join('')}</select></span> about how people engage with information. While Descartes believed that people accept or reject information after considering whether it is true or not, Spinoza argued that people accepted all information they encountered (and by default misinformation) and did not verify or reject it until afterwards. Moreover, Spinoza believed that a distinct <span class="qnum-badge">33</span> <span class="inline-select"><select id="sum-33" data-q="33" ${submitted ? 'disabled' : ''}><option value="">Select letter</option>${phraseBank.map(p => `<option value="${p.code}" ${user.q33 === p.code ? 'selected' : ''}>${p.code}. ${p.text}</option>`).join('')}</select></span> is involved in these stages. Recent research has provided <span class="qnum-badge">34</span> <span class="inline-select"><select id="sum-34" data-q="34" ${submitted ? 'disabled' : ''}><option value="">Select letter</option>${phraseBank.map(p => `<option value="${p.code}" ${user.q34 === p.code ? 'selected' : ''}>${p.code}. ${p.text}</option>`).join('')}</select></span> for Spinoza’s theory and it would appear that people accept all encountered information as if it were true, even if this is for an extremely <span class="qnum-badge">35</span> <span class="inline-select"><select id="sum-35" data-q="35" ${submitted ? 'disabled' : ''}><option value="">Select letter</option>${phraseBank.map(p => `<option value="${p.code}" ${user.q35 === p.code ? 'selected' : ''}>${p.code}. ${p.text}</option>`).join('')}</select></span>, and do not label the information as true or false until later. This is consistent with the fact that the resources for scepticism and the resources for perceiving and encoding are in <span class="qnum-badge">36</span> <span class="inline-select"><select id="sum-36" data-q="36" ${submitted ? 'disabled' : ''}><option value="">Select letter</option>${phraseBank.map(p => `<option value="${p.code}" ${user.q36 === p.code ? 'selected' : ''}>${p.code}. ${p.text}</option>`).join('')}</select></span> in the brain.</div>
+        <div id="exp-summary" class="explanation"></div></div>`;
+        // YES/NO 37-40
+        html += `<div class="quiz-card"><div class="card-title"><i class="fas fa-thumbs-up"></i> Questions 37–40</div><div class="instruction-text"><i class="fas fa-question-circle"></i> Do the following statements agree with the claims of the writer?<br>YES / NO / NOT GIVEN</div>`;
+        const ynStatements = [
+            { num: 37, text: "Campaigns designed to correct misinformation will fail to achieve their purpose if people are unable to understand them." },
+            { num: 38, text: "Attempts to teach elementary school students about misinformation have been opposed." },
+            { num: 39, text: "It may be possible to overcome the problem of misinformation in a relatively short period." },
+            { num: 40, text: "The need to keep up with new information is hugely exaggerated in today’s world." }
+        ];
+        for (let yn of ynStatements) {
+            const qid = `q${yn.num}`;
+            html += `<div class="yn-item"><div class="question-text"><strong>${yn.num}.</strong> ${yn.text}</div><div class="yn-radio-group">
+                <label><input type="radio" name="yn_${yn.num}" value="YES" ${submitted ? 'disabled' : ''} ${user[qid] === "YES" ? 'checked' : ''}> YES</label>
+                <label><input type="radio" name="yn_${yn.num}" value="NO" ${submitted ? 'disabled' : ''} ${user[qid] === "NO" ? 'checked' : ''}> NO</label>
+                <label><input type="radio" name="yn_${yn.num}" value="NOT GIVEN" ${submitted ? 'disabled' : ''} ${user[qid] === "NOT GIVEN" ? 'checked' : ''}> NOT GIVEN</label>
+            </div><div id="exp-${qid}" class="explanation"></div></div>`;
+        }
+        html += `</div><button id="submitMainBtn" class="btn-submit" ${submitted ? 'disabled' : ''}><i class="fas fa-check-double"></i> Submit answers & check score</button>`;
+        container.innerHTML = html;
+        if (!submitted) {
+            for (let i=27; i<=30; i++) {
+                document.querySelectorAll(`input[name="mcq_${i}"]`).forEach(radio => radio.addEventListener('change', (e) => user[`q${i}`] = e.target.value));
+            }
+            for (let i=31; i<=36; i++) {
+                const sel = document.getElementById(`sum-${i}`);
+                if (sel) sel.addEventListener('change', (e) => user[`q${i}`] = e.target.value);
+            }
+            for (let i=37; i<=40; i++) {
+                document.querySelectorAll(`input[name="yn_${i}"]`).forEach(radio => radio.addEventListener('change', (e) => user[`q${i}`] = e.target.value));
+            }
+            document.getElementById('submitMainBtn')?.addEventListener('click', evaluateNewQuiz);
+        }
+    }
+    
+    function evaluateNewQuiz() {
+        submitted = true;
+        let total = 0;
+        for (let i=27; i<=30; i++) {
+            const qid = `q${i}`;
+            const correct = CORRECT[qid];
+            const userAns = user[qid] || "";
+            const isCorrect = (userAns === correct);
+            if (isCorrect) total++;
+            const expDiv = document.getElementById(`exp-${qid}`);
+            if (expDiv) { expDiv.innerHTML = `<strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${userAns || '(none)'} | Correct: ${correct}<br><br>📖 ${getExplanation(i)}`; expDiv.classList.add('show'); }
+        }
+        let sumCorrect = 0, sumHtml = "";
+        for (let i=31; i<=36; i++) {
+            const qid = `q${i}`;
+            const correct = CORRECT[qid];
+            const userAns = user[qid] || "";
+            const isCorrect = (userAns === correct);
+            if (isCorrect) sumCorrect++;
+            const phraseText = phraseBank.find(p => p.code === correct)?.text || correct;
+            sumHtml += `<p><strong>${i}.</strong> Your: ${userAns || 'blank'} → ${isCorrect ? '✓' : '✗'} Correct: ${correct} (${phraseText})<br><span style="font-size:0.65rem;">${getExplanation(i)}</span></p>`;
+        }
+        total += sumCorrect;
+        const sumExpDiv = document.getElementById('exp-summary');
+        if (sumExpDiv) { sumExpDiv.innerHTML = `<strong>📋 Summary (31–36): ${sumCorrect}/6</strong>${sumHtml}`; sumExpDiv.classList.add('show'); }
+        for (let i=37; i<=40; i++) {
+            const qid = `q${i}`;
+            const correct = CORRECT[qid];
+            const userAns = user[qid] || "";
+            const isCorrect = (userAns === correct);
+            if (isCorrect) total++;
+            const expDiv = document.getElementById(`exp-${qid}`);
+            if (expDiv) { expDiv.innerHTML = `<strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${userAns || '(none)'} | Correct: ${correct}<br><br>📖 ${getExplanation(i)}`; expDiv.classList.add('show'); }
+        }
+        document.getElementById('scoreDisplay').innerText = `${total} / 14`;
+        document.querySelectorAll('input, select, button').forEach(el => { if (el.id !== 'resetQuizBtn') el.disabled = true; });
+        const submitBtn = document.getElementById('submitMainBtn'); if (submitBtn) submitBtn.disabled = true;
+    }
+    
+    function resetNewQuiz() {
+        submitted = false;
+        user = { q27:"", q28:"", q29:"", q30:"", q31:"", q32:"", q33:"", q34:"", q35:"", q36:"", q37:"", q38:"", q39:"", q40:"" };
+        renderNewQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 14";
+    }
+    
+    renderNewQuiz();
+    document.getElementById('resetQuizBtn').addEventListener('click', resetNewQuiz);
+</script>
+</body>
+</html>
